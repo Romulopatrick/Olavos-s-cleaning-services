@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olavo's Cleaning Services | Professional Cleaning for Homes & Businesses</title>
+  <meta name="description" content="Olavo's Cleaning Services offers premium residential and commercial cleaning including house keeping, pressure washing, carpet cleaning, upholstery, and more. Call (424) 626-1727." />
+  <meta name="keywords" content="cleaning services, house keeping, pressure washing, carpet cleaning, upholstery, window cleaning, commercial cleaning, residential cleaning" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* =============================================
+       CSS VARIABLES & RESET
+    ============================================= */
+    :root {
+      --orange:      #F47C26;
+      --orange-dark: #D96A18;
+      --orange-glow: rgba(244, 124, 38, 0.18);
+      --black:       #0A0A0A;
+      --dark:        #141414;
+      --dark-card:   #1C1C1C;
+      --dark-border: #2A2A2A;
+      --white:       #FFFFFF;
+      --off-white:   #F5F5F5;
+      --gray:        #9A9A9A;
+      --light-gray:  #E8E8E8;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body:    'Outfit', sans-serif;
+      --radius:       12px;
+      --radius-lg:    20px;
+      --transition:   0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --shadow:       0 8px 32px rgba(0,0,0,0.4);
+      --shadow-orange: 0 8px 32px rgba(244, 124, 38, 0.25);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a  { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* =============================================
+       UTILITY CLASSES
+    ============================================= */
+    .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+    .section-tag {
+      display: inline-block;
+      background: var(--orange-glow);
+      color: var(--orange);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      padding: .35rem .9rem;
+      border-radius: 50px;
+      border: 1px solid rgba(244,124,38,.3);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      letter-spacing: .04em;
+      line-height: 1.05;
+      color: var(--white);
+    }
+    .section-title span { color: var(--orange); }
+    .section-subtitle {
+      color: var(--gray);
+      font-size: 1.05rem;
+      font-weight: 300;
+      max-width: 560px;
+      margin-top: .8rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .85rem 2rem;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: .95rem;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
+    .btn-primary {
+      background: var(--orange);
+      color: var(--white);
+    }
+    .btn-primary:hover {
+      background: var(--orange-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-orange);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,.3);
+    }
+    .btn-outline:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+      transform: translateY(-2px);
+    }
+
+    /* =============================================
+       NAVBAR
+    ============================================= */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.2rem 0;
+      transition: background var(--transition), padding var(--transition), box-shadow var(--transition);
+    }
+    #navbar.scrolled {
+      background: rgba(10, 10, 10, 0.96);
+      backdrop-filter: blur(12px);
+      padding: .8rem 0;
+      box-shadow: 0 2px 30px rgba(0,0,0,.5);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Logo */
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+    /* Replace the .logo-img img src with your actual logo file */
+    .logo-img {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--white);
+      letter-spacing: .02em;
+      flex-shrink: 0;
+    }
+    /* If you have a logo image file, replace the div above with:
+       <img src="logo.png" alt="Olavo's Cleaning Services Logo" style="height:48px;width:auto;" />
+    */
+    .logo-text { line-height: 1.15; }
+    .logo-text strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      letter-spacing: .05em;
+      color: var(--white);
+    }
+    .logo-text span {
+      font-size: .7rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--orange);
+      font-weight: 500;
+    }
+
+    /* Nav links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+    .nav-links a {
+      font-size: .9rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.75);
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--orange);
+      transition: width var(--transition);
+      border-radius: 2px;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta { display: flex; align-items: center; gap: .75rem; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: .5rem;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: rgba(14,14,14,0.98);
+      backdrop-filter: blur(16px);
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 999;
+      padding: 7rem 2rem 2rem;
+      gap: 2rem;
+      transform: translateX(100%);
+      transition: transform var(--transition);
+    }
+    .mobile-menu.open { transform: translateX(0); }
+    .mobile-menu a {
+      font-size: 1.5rem;
+      font-family: var(--font-display);
+      letter-spacing: .08em;
+      color: var(--white);
+      border-bottom: 1px solid var(--dark-border);
+      padding-bottom: 1rem;
+    }
+    .mobile-menu a:hover { color: var(--orange); }
+
+    /* =============================================
+       HERO SECTION
+    ============================================= */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 6rem 0 4rem;
+    }
+
+    /* Animated background */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(244,124,38,.10) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 80% at 10% 80%, rgba(244,124,38,.06) 0%, transparent 50%),
+        linear-gradient(160deg, #0A0A0A 0%, #141414 100%);
+    }
+
+    /* Floating sparkles */
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 20% 30%, rgba(244,124,38,.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 80% 20%, rgba(255,255,255,.2) 0%, transparent 100%),
+        radial-gradient(1px 1px at 50% 70%, rgba(244,124,38,.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 90% 80%, rgba(255,255,255,.15) 0%, transparent 100%);
+      background-size: 300px 300px, 400px 400px, 250px 250px, 350px 350px;
+    }
+
+    /* Grid lines */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-text { animation: fadeUp .8s ease both; }
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-bottom: 1.5rem;
+      animation: fadeUp .8s .1s ease both;
+    }
+    .hero-eyebrow span {
+      color: var(--orange);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: '';
+      flex: 1 1 0;
+      max-width: 40px;
+      height: 1px;
+      background: var(--orange);
+      opacity: .5;
+    }
+    .hero-eyebrow::before { display: none; }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      line-height: 1;
+      letter-spacing: .04em;
+      color: var(--white);
+      margin-bottom: 1.2rem;
+      animation: fadeUp .8s .15s ease both;
+    }
+    .hero-headline .accent { color: var(--orange); }
+    .hero-headline .stroke {
+      -webkit-text-stroke: 2px rgba(255,255,255,.4);
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: var(--gray);
+      max-width: 440px;
+      margin-bottom: 2.5rem;
+      animation: fadeUp .8s .2s ease both;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 3rem;
+      animation: fadeUp .8s .25s ease both;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      animation: fadeUp .8s .3s ease both;
+    }
+    .stat-item {}
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--orange);
+      letter-spacing: .05em;
+    }
+    .stat-label {
+      font-size: .75rem;
+      color: var(--gray);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    /* Hero visual side */
+    .hero-visual {
+      position: relative;
+      animation: fadeIn .8s .4s ease both;
+    }
+    .hero-card-main {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card-main::before {
+      content: '';
+      position: absolute;
+      top: -40%; right: -20%;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(244,124,38,.15), transparent 70%);
+      border-radius: 50%;
+    }
+    .big-icon {
+      font-size: 5rem;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+    .card-services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .75rem;
+      position: relative;
+      z-index: 1;
+    }
+    .mini-service {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 10px;
+      padding: .75rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      font-size: .82rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.8);
+      transition: var(--transition);
+    }
+    .mini-service:hover {
+      background: var(--orange-glow);
+      border-color: rgba(244,124,38,.3);
+      color: var(--white);
+    }
+    .mini-service i { color: var(--orange); font-size: .9rem; }
+
+    /* Floating badge */
+    .hero-badge {
+      position: absolute;
+      top: -1.5rem; right: -1.5rem;
+      background: var(--orange);
+      color: var(--white);
+      border-radius: 50%;
+      width: 90px; height: 90px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: .55rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      line-height: 1.4;
+      box-shadow: var(--shadow-orange);
+      animation: spin-slow 10s linear infinite;
+    }
+    .hero-badge-inner { font-size: 1.4rem; display: block; }
+
+    @keyframes spin-slow { to { transform: rotate(360deg); } }
+
+    /* Phone pill */
+    .hero-phone-pill {
+      position: absolute;
+      bottom: -1.5rem; left: -1rem;
+      background: var(--dark);
+      border: 1px solid var(--dark-border);
+      border-radius: 50px;
+      padding: .75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      box-shadow: var(--shadow);
+    }
+    .phone-icon-wrap {
+      width: 36px; height: 36px;
+      background: var(--orange);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .9rem;
+      color: var(--white);
+    }
+    .phone-info strong {
+      display: block;
+      font-size: .85rem;
+      font-weight: 600;
+    }
+    .phone-info span {
+      font-size: .7rem;
+      color: var(--gray);
+    }
+
+    /* =============================================
+       SECTION LAYOUTS
+    ============================================= */
+    section {
+      padding: 6rem 0;
+    }
+
+    /* =============================================
+       ABOUT SECTION
+    ============================================= */
+    #about {
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+    }
+    #about::before {
+      content: '';
+      position: absolute;
+      left: -20%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, var(--orange-glow), transparent 70%);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-img-frame {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: var(--radius-lg);
+      aspect-ratio: 4/5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-img-frame::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 30% 30%, rgba(244,124,38,.12), transparent 60%);
+    }
+    .about-big-icon {
+      font-size: 8rem;
+      color: rgba(244,124,38,.15);
+      position: absolute;
+    }
+    .about-icon-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      padding: 2rem;
+    }
+    .about-icon-item {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 12px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      transition: var(--transition);
+    }
+    .about-icon-item:hover {
+      background: var(--orange-glow);
+      border-color: rgba(244,124,38,.3);
+      transform: translateY(-4px);
+    }
+    .about-icon-item i {
+      font-size: 1.8rem;
+      color: var(--orange);
+      margin-bottom: .5rem;
+      display: block;
+    }
+    .about-icon-item span {
+      font-size: .75rem;
+      color: var(--gray);
+      font-weight: 500;
+    }
+
+    /* Corner accent */
+    .corner-accent {
+      position: absolute;
+      top: -1rem; right: -1rem;
+      width: 80px; height: 80px;
+      border-top: 3px solid var(--orange);
+      border-right: 3px solid var(--orange);
+      border-radius: 0 var(--radius) 0 0;
+    }
+    .corner-accent-bl {
+      position: absolute;
+      bottom: -1rem; left: -1rem;
+      width: 80px; height: 80px;
+      border-bottom: 3px solid var(--orange);
+      border-left: 3px solid var(--orange);
+      border-radius: 0 0 0 var(--radius);
+    }
+
+    .about-text {}
+    .about-text p {
+      color: var(--gray);
+      margin-bottom: 1.2rem;
+      font-weight: 300;
+      font-size: 1.02rem;
+    }
+    .about-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    .pillar {
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+    }
+    .pillar-icon {
+      width: 40px; height: 40px;
+      background: var(--orange-glow);
+      border: 1px solid rgba(244,124,38,.3);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--orange);
+      font-size: .9rem;
+      flex-shrink: 0;
+    }
+    .pillar-text strong {
+      display: block;
+      font-size: .9rem;
+      font-weight: 600;
+      margin-bottom: .15rem;
+    }
+    .pillar-text span {
+      font-size: .78rem;
+      color: var(--gray);
+    }
+
+    /* =============================================
+       SERVICES SECTION
+    ============================================= */
+    #services { background: var(--black); }
+    .services-header { text-align: center; margin-bottom: 4rem; }
+    .services-header .section-subtitle { margin: .8rem auto 0; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+      cursor: default;
+      group: true;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--orange-glow), transparent 60%);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .service-card:hover {
+      border-color: rgba(244,124,38,.4);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,.4), 0 0 0 1px rgba(244,124,38,.15);
+    }
+    .service-card:hover::before { opacity: 1; }
+
+    .service-icon-wrap {
+      width: 60px; height: 60px;
+      background: rgba(244,124,38,.1);
+      border: 1px solid rgba(244,124,38,.25);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: var(--orange);
+      margin-bottom: 1.25rem;
+      position: relative;
+      z-index: 1;
+      transition: var(--transition);
+    }
+    .service-card:hover .service-icon-wrap {
+      background: var(--orange);
+      color: var(--white);
+      border-color: var(--orange);
+    }
+    .service-name {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      letter-spacing: .05em;
+      margin-bottom: .6rem;
+      position: relative;
+      z-index: 1;
+    }
+    .service-desc {
+      font-size: .87rem;
+      color: var(--gray);
+      line-height: 1.6;
+      position: relative;
+      z-index: 1;
+    }
+    .service-arrow {
+      position: absolute;
+      bottom: 1.5rem; right: 1.75rem;
+      width: 32px; height: 32px;
+      background: rgba(255,255,255,.05);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .75rem;
+      color: var(--gray);
+      transition: var(--transition);
+    }
+    .service-card:hover .service-arrow {
+      background: var(--orange);
+      color: var(--white);
+      transform: translate(2px, -2px);
+    }
+
+    /* =============================================
+       TESTIMONIALS SECTION
+    ============================================= */
+    #testimonials { background: var(--dark); }
+    .testi-header { text-align: center; margin-bottom: 4rem; }
+    .testi-header .section-subtitle { margin: .8rem auto 0; }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .testi-card {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      position: relative;
+      transition: var(--transition);
+    }
+    .testi-card:hover {
+      border-color: rgba(244,124,38,.3);
+      transform: translateY(-4px);
+    }
+    .testi-quote {
+      font-size: 3rem;
+      font-family: Georgia, serif;
+      color: var(--orange);
+      line-height: 1;
+      margin-bottom: 1rem;
+      opacity: .7;
+    }
+    .testi-text {
+      font-size: .95rem;
+      color: rgba(255,255,255,.75);
+      font-style: italic;
+      margin-bottom: 1.5rem;
+      line-height: 1.7;
+    }
+    .testi-stars {
+      color: var(--orange);
+      font-size: .9rem;
+      margin-bottom: 1rem;
+      letter-spacing: .1em;
+    }
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+    }
+    .author-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+    .author-info strong { font-size: .9rem; display: block; }
+    .author-info span { font-size: .78rem; color: var(--gray); }
+
+    /* =============================================
+       CONTACT SECTION
+    ============================================= */
+    #contact {
+      background: var(--black);
+      position: relative;
+      overflow: hidden;
+    }
+    #contact::after {
+      content: '';
+      position: absolute;
+      right: -10%;
+      bottom: -20%;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(244,124,38,.07), transparent 60%);
+      border-radius: 50%;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 5rem;
+      align-items: start;
+      position: relative;
+      z-index: 1;
+    }
+    .contact-info {}
+    .contact-cards { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1rem; }
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      transition: var(--transition);
+    }
+    .contact-card:hover {
+      border-color: rgba(244,124,38,.4);
+      transform: translateX(6px);
+    }
+    .contact-card-icon {
+      width: 48px; height: 48px;
+      background: var(--orange);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-card-text span {
+      display: block;
+      font-size: .72rem;
+      color: var(--gray);
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: .2rem;
+    }
+    .contact-card-text strong {
+      font-size: .95rem;
+      font-weight: 500;
+      color: var(--white);
+    }
+    .contact-card-text a { color: var(--white); }
+    .contact-card-text a:hover { color: var(--orange); }
+
+    /* Social icons */
+    .social-row {
+      margin-top: 2rem;
+      display: flex;
+      gap: 1rem;
+    }
+    .social-btn {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: var(--gray);
+      transition: var(--transition);
+    }
+    .social-btn:hover {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--white);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-orange);
+    }
+
+    /* Contact Form */
+    .contact-form-wrap {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+    }
+    .form-title {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      letter-spacing: .05em;
+      margin-bottom: .5rem;
+    }
+    .form-subtitle { font-size: .9rem; color: var(--gray); margin-bottom: 2rem; }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label {
+      display: block;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: .5rem;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--dark-border);
+      border-radius: 10px;
+      padding: .9rem 1.1rem;
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: .95rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(244,124,38,.12);
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,.2); }
+    .form-group textarea { resize: vertical; min-height: 130px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-submit { width: 100%; margin-top: .5rem; justify-content: center; padding: 1rem; font-size: 1rem; border-radius: 12px; }
+
+    /* Form success */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+    .form-success i {
+      font-size: 3rem;
+      color: var(--orange);
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .form-success p { color: var(--gray); }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    footer {
+      background: var(--dark);
+      border-top: 1px solid var(--dark-border);
+      padding: 4rem 0 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 3rem;
+    }
+    .footer-brand p {
+      color: var(--gray);
+      font-size: .9rem;
+      margin: 1rem 0 1.5rem;
+      max-width: 300px;
+      font-weight: 300;
+    }
+    .footer-col h4 {
+      font-family: var(--font-display);
+      letter-spacing: .1em;
+      font-size: 1rem;
+      margin-bottom: 1.25rem;
+      color: var(--orange);
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: .65rem; }
+    .footer-col ul a {
+      font-size: .88rem;
+      color: var(--gray);
+      transition: color var(--transition);
+    }
+    .footer-col ul a:hover { color: var(--white); }
+    .footer-col ul li i {
+      color: var(--orange);
+      width: 18px;
+      font-size: .85rem;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--dark-border);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-bottom p { font-size: .82rem; color: var(--gray); }
+    .footer-bottom span { color: var(--orange); }
+
+    /* =============================================
+       FLOATING CTA
+    ============================================= */
+    .float-cta {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 900;
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      align-items: flex-end;
+    }
+    .float-btn {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      padding: .75rem 1.25rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: .85rem;
+      font-family: var(--font-body);
+      box-shadow: 0 6px 24px rgba(0,0,0,.4);
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+    }
+    .float-call {
+      background: var(--orange);
+      color: var(--white);
+    }
+    .float-call:hover {
+      background: var(--orange-dark);
+      transform: scale(1.05);
+    }
+    .float-wa {
+      background: #25D366;
+      color: var(--white);
+    }
+    .float-wa:hover {
+      background: #1ebe5e;
+      transform: scale(1.05);
+    }
+
+    /* =============================================
+       ANIMATIONS
+    ============================================= */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+
+    /* =============================================
+       RESPONSIVE — MOBILE
+    ============================================= */
+    @media (max-width: 900px) {
+      .hero-content { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-visual { display: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-visual { display: none; }
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .mobile-menu { display: flex; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 4rem 0; }
+      .hero-stats { gap: 1.5rem; }
+      .about-pillars { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .float-cta { bottom: 1rem; right: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =============================================
+       NAVBAR
+  ============================================= -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <!-- LOGO -->
+      <a href="#home" class="nav-logo">
+        <!--
+          TO USE YOUR LOGO FILE:
+          Replace the div.logo-img below with:
+          <img src="logo.png" alt="Olavo's Cleaning Services" style="height:48px;width:auto;" />
+        -->
+        <div class="logo-img">O</div>
+        <div class="logo-text">
+          <strong>Olavo's</strong>
+          <span>Cleaning Services</span>
+        </div>
+      </a>
+
+      <!-- DESKTOP NAV -->
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-cta">
+        <a href="tel:4246261727" class="btn btn-primary">
+          <i class="fa-solid fa-phone"></i> Call Now
+        </a>
+      </div>
+
+      <!-- HAMBURGER -->
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="#home"         onclick="closeMobile()">Home</a>
+    <a href="#about"        onclick="closeMobile()">About Us</a>
+    <a href="#services"     onclick="closeMobile()">Services</a>
+    <a href="#testimonials" onclick="closeMobile()">Reviews</a>
+    <a href="#contact"      onclick="closeMobile()">Contact</a>
+    <a href="tel:4246261727" class="btn btn-primary" style="align-self:flex-start;margin-top:1rem;">
+      <i class="fa-solid fa-phone"></i> (424) 626-1727
+    </a>
+  </nav>
+
+  <!-- =============================================
+       HERO SECTION
+  ============================================= -->
+  <section id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+
+    <div class="container">
+      <div class="hero-content">
+        <!-- Text -->
+        <div class="hero-text">
+          <div class="hero-eyebrow">
+            <span>Professional Cleaning Services</span>
+          </div>
+          <h1 class="hero-headline">
+            Sparkling <span class="accent">Clean</span><br/>
+            Every <span class="stroke">Time.</span>
+          </h1>
+          <p class="hero-sub">
+            Residential &amp; commercial cleaning you can trust. We bring the shine — you enjoy the space.
+          </p>
+          <div class="hero-actions">
+            <a href="tel:4246261727" class="btn btn-primary">
+              <i class="fa-solid fa-phone"></i> Call Now
+            </a>
+            <a href="#contact" class="btn btn-outline">
+              <i class="fa-solid fa-envelope"></i> Get a Quote
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-num">500+</div>
+              <div class="stat-label">Jobs Done</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">10+</div>
+              <div class="stat-label">Services</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">5★</div>
+              <div class="stat-label">Rated</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual card -->
+        <div class="hero-visual">
+          <div class="hero-card-main">
+            <span class="big-icon">🧹</span>
+            <div class="card-services-grid">
+              <div class="mini-service"><i class="fa-solid fa-house"></i> House Keeping</div>
+              <div class="mini-service"><i class="fa-solid fa-droplet"></i> Pressure Wash</div>
+              <div class="mini-service"><i class="fa-solid fa-car"></i> Car Seat Wash</div>
+              <div class="mini-service"><i class="fa-solid fa-couch"></i> Upholstery</div>
+              <div class="mini-service"><i class="fa-solid fa-bed"></i> Mattresses</div>
+              <div class="mini-service"><i class="fa-solid fa-rug"></i> Carpet</div>
+              <div class="mini-service"><i class="fa-solid fa-window-maximize"></i> Windows</div>
+              <div class="mini-service"><i class="fa-solid fa-broom"></i> Floor Clean</div>
+            </div>
+          </div>
+          <!-- Rotating badge -->
+          <div class="hero-badge">
+            <span class="hero-badge-inner">✦</span>
+            <span>100%<br/>Satisfaction</span>
+          </div>
+          <!-- Phone pill -->
+          <div class="hero-phone-pill">
+            <div class="phone-icon-wrap"><i class="fa-solid fa-phone"></i></div>
+            <div class="phone-info">
+              <strong>(424) 626-1727</strong>
+              <span>Available 7 days a week</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       ABOUT SECTION
+  ============================================= -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <!-- Visual -->
+        <div class="about-visual reveal">
+          <div class="corner-accent"></div>
+          <div class="corner-accent-bl"></div>
+          <div class="about-img-frame">
+            <i class="fa-solid fa-spray-can-sparkles about-big-icon"></i>
+            <div class="about-icon-grid">
+              <div class="about-icon-item">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Trusted &amp; Insured</span>
+              </div>
+              <div class="about-icon-item">
+                <i class="fa-solid fa-star"></i>
+                <span>5-Star Rated</span>
+              </div>
+              <div class="about-icon-item">
+                <i class="fa-solid fa-leaf"></i>
+                <span>Eco Products</span>
+              </div>
+              <div class="about-icon-item">
+                <i class="fa-solid fa-clock"></i>
+                <span>On-Time Always</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Text -->
+        <div class="about-text reveal reveal-delay-2">
+          <div class="section-tag">Who We Are</div>
+          <h2 class="section-title">
+            More Than Just<br/><span>Clean.</span>
+          </h2>
+          <p>
+            Olavo's Cleaning Services was built on a simple promise: every client deserves a spotless space and a seamless experience. We bring the same dedication and attention to detail to every job — whether it's a cozy home or a large commercial property.
+          </p>
+          <p>
+            Our team uses professional-grade equipment and eco-friendly products to deliver results that speak for themselves. From stubborn carpet stains to sparkling windows, we handle it all with care.
+          </p>
+          <div class="about-pillars">
+            <div class="pillar">
+              <div class="pillar-icon"><i class="fa-solid fa-certificate"></i></div>
+              <div class="pillar-text">
+                <strong>Licensed &amp; Insured</strong>
+                <span>Your home is in safe hands</span>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-icon"><i class="fa-solid fa-thumbs-up"></i></div>
+              <div class="pillar-text">
+                <strong>Satisfaction Guaranteed</strong>
+                <span>We re-clean if you're not happy</span>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-icon"><i class="fa-solid fa-calendar-check"></i></div>
+              <div class="pillar-text">
+                <strong>Flexible Scheduling</strong>
+                <span>7 days a week availability</span>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-icon"><i class="fa-solid fa-dollar-sign"></i></div>
+              <div class="pillar-text">
+                <strong>Transparent Pricing</strong>
+                <span>No hidden fees, ever</span>
+              </div>
+            </div>
+          </div>
+          <a href="#contact" class="btn btn-primary">
+            <i class="fa-solid fa-envelope"></i> Get a Free Quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       SERVICES SECTION
+  ============================================= -->
+  <section id="services">
+    <div class="container">
+      <div class="services-header reveal">
+        <div class="section-tag">What We Offer</div>
+        <h2 class="section-title">Our <span>Services</span></h2>
+        <p class="section-subtitle">
+          From deep residential cleans to large commercial projects — we've got every surface covered.
+        </p>
+      </div>
+
+      <div class="services-grid">
+
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon-wrap"><i class="fa-solid fa-house-chimney"></i></div>
+          <div class="service-name">House Keeping</div>
+          <p class="service-desc">Full residential cleaning — kitchens, bathrooms, bedrooms, living areas — tailored to your home's needs.</p>
+          <div class="service-arrow"><i class="fa-solid fa-arrow-up-right"></i></div>
+        </div>
+
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon-wrap"><i class="fa-solid fa-jet-fighter-up"></i></div>
+          <div class="service-name">Pressure Washing</div>
+          <p class="service-desc">High-powered pressure washing for driveways, decks, fences, and exterior surfaces. Restore their original look.</p>
+          <div class="service-arrow"><i class="fa-solid fa-arrow-up-right"></i></div>
+        </div>
+
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-icon-wrap"><i class="fa-solid fa-car-side"></i></div>
+          <div class="service-name">Car Seat Wash</div>
+          <p class="service-desc">Deep extraction cleaning for car seats — removing stains, odors, and allergens for a fresh interior.</p>
+          <div class="service-arrow"><i class="fa-solid fa-arrow-up-right"></i></div>
+        </div>
+
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon-wrap"><i class="fa-solid fa-couch"></i></div>
+          <div class="service-name">Upholstery Cleaning</div>
+          <p class="service-desc">Professional fabric and leather upholstery cleaning using safe, effective products that extend the life of your furniture.</p>
+          <div class="service-arrow"><i class="fa-solid fa-arrow-up-right"></i></div>
+        </div>
+
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon-wrap"><i class="fa-solid fa-bed-pulse"></i></div>
+          <div class="service-name">Mattresses</div>
+          <p class="service-desc">Sanitize and deep-clean your mattress — eliminating dust mites, bacteria, and odors for better sleep.</p>
+          <div class="service-arrow"><i class="fa-solid fa-arrow-up-right"></i></div>
+        </div>
+
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-icon-wrap"><i class="fa-solid fa-rug"></i></div>
+          <div class="service-name">Carpet Cleaning</div>
+          <p class="service-desc">Hot-water extraction carpet cleaning to remove deep stains, dirt, and odors — leaving carpets fresh and fluffy.</p>
+          <div class="service-arrow"><i class="fa-solid fa-arrow-up-right"></i></div>
+        </div>
+
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon-wrap"><i class="fa-solid fa-window-maximize"></i></div>
+          <div class="service-name">Window Cleaning</div>
+          <p class="service-desc">Crystal-clear window cleaning for homes and businesses — interior, exterior, and hard-to-reach panes.</p>
+          <div class="service-arrow"><i class="fa-solid fa-arrow-up-right"></i></div>
+        </div>
+
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon-wrap"><i class="fa-solid fa-chair"></i></div>
+          <div class="service-name">Chairs</div>
+          <p class="service-desc">Dining chairs, office chairs, and accent chairs cleaned thoroughly — fabric, mesh, or leather, we handle all types.</p>
+          <div class="service-arrow"><i class="fa-solid fa-arrow-up-right"></i></div>
+        </div>
+
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-icon-wrap"><i class="fa-solid fa-broom"></i></div>
+          <div class="service-name">Floor Cleaning</div>
+          <p class="service-desc">Hardwood, tile, laminate, and vinyl floor cleaning — mopping, scrubbing, and polishing for a spotless finish.</p>
+          <div class="service-arrow"><i class="fa-solid fa-arrow-up-right"></i></div>
+        </div>
+
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon-wrap"><i class="fa-solid fa-loveseat"></i></div>
+          <div class="service-name">Sofas</div>
+          <p class="service-desc">Deep sofa cleaning that removes embedded dirt, pet hair, stains, and odors — refreshing your favorite seat.</p>
+          <div class="service-arrow"><i class="fa-solid fa-arrow-up-right"></i></div>
+        </div>
+
+      </div>
+
+      <!-- CTA row -->
+      <div style="text-align:center;margin-top:3.5rem;" class="reveal">
+        <p style="color:var(--gray);margin-bottom:1.25rem;">Not sure which service you need? Give us a call — we'll help!</p>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+          <a href="tel:4246261727" class="btn btn-primary">
+            <i class="fa-solid fa-phone"></i> Call Now
+          </a>
+          <a href="#contact" class="btn btn-outline">
+            <i class="fa-solid fa-comment"></i> Get a Quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       TESTIMONIALS SECTION
+  ============================================= -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="testi-header reveal">
+        <div class="section-tag">Happy Clients</div>
+        <h2 class="section-title">What They <span>Say</span></h2>
+        <p class="section-subtitle">Real words from real customers — we let our work speak for itself.</p>
+      </div>
+
+      <div class="testi-grid">
+
+        <div class="testi-card reveal reveal-delay-1">
+          <div class="testi-quote">"</div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">Olavo's team did an incredible job on our sofa and carpets. They were punctual, professional, and the results were beyond my expectations. Highly recommend!</p>
+          <div class="testi-author">
+            <div class="author-avatar">S</div>
+            <div class="author-info">
+              <strong>Sarah M.</strong>
+              <span>Residential Client · Los Angeles, CA</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card reveal reveal-delay-2">
+          <div class="testi-quote">"</div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">Best pressure washing I've ever seen. My driveway looks brand new. They arrived on time, worked efficiently, and the price was very fair. Will definitely book again!</p>
+          <div class="testi-author">
+            <div class="author-avatar">J</div>
+            <div class="author-info">
+              <strong>James T.</strong>
+              <span>Homeowner · Torrance, CA</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card reveal reveal-delay-3">
+          <div class="testi-quote">"</div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">We hired Olavo's for our office deep clean and were blown away. Every corner spotless, the windows gleamed, and the team was courteous throughout. A+!</p>
+          <div class="testi-author">
+            <div class="author-avatar">K</div>
+            <div class="author-info">
+              <strong>Karen L.</strong>
+              <span>Business Owner · Santa Monica, CA</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card reveal reveal-delay-1">
+          <div class="testi-quote">"</div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">My mattress felt like new after their deep clean! I had no idea how much buildup was in there. The process was quick and the team explained everything. Amazing service.</p>
+          <div class="testi-author">
+            <div class="author-avatar">M</div>
+            <div class="author-info">
+              <strong>Maria G.</strong>
+              <span>Residential Client · Inglewood, CA</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card reveal reveal-delay-2">
+          <div class="testi-quote">"</div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">My car seats had coffee stains from months ago and they removed them completely! I thought I'd have to replace them. Olavo's saved me so much money. Fantastic work!</p>
+          <div class="testi-author">
+            <div class="author-avatar">D</div>
+            <div class="author-info">
+              <strong>David R.</strong>
+              <span>Car Detailing Client · Compton, CA</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card reveal reveal-delay-3">
+          <div class="testi-quote">"</div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">Absolutely love how clean everything looks after their visit. They were friendly, fast, and thorough. I've already booked my next appointment. Five stars without hesitation!</p>
+          <div class="testi-author">
+            <div class="author-avatar">L</div>
+            <div class="author-info">
+              <strong>Lisa W.</strong>
+              <span>Recurring Client · Hawthorne, CA</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       CONTACT SECTION
+  ============================================= -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- Info side -->
+        <div class="reveal">
+          <div class="section-tag">Contact Us</div>
+          <h2 class="section-title">Let's Get<br/><span>Started.</span></h2>
+          <p class="section-subtitle">Ready for a spotless space? Reach out and we'll get back to you quickly with a free quote.</p>
+
+          <div class="contact-cards">
+            <a href="tel:4246261727" class="contact-card">
+              <div class="contact-card-icon"><i class="fa-solid fa-phone"></i></div>
+              <div class="contact-card-text">
+                <span>Phone</span>
+                <strong>(424) 626-1727</strong>
+              </div>
+            </a>
+            <a href="mailto:Olavocleaning15@icloud.com" class="contact-card">
+              <div class="contact-card-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div class="contact-card-text">
+                <span>Email</span>
+                <strong>Olavocleaning15@icloud.com</strong>
+              </div>
+            </a>
+            <div class="contact-card">
+              <div class="contact-card-icon"><i class="fa-solid fa-clock"></i></div>
+              <div class="contact-card-text">
+                <span>Hours</span>
+                <strong>Mon – Sun: 7:00 AM – 8:00 PM</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social -->
+          <div style="margin-top:2rem;">
+            <p style="font-size:.8rem;color:var(--gray);font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem;">Follow Us</p>
+            <div class="social-row">
+              <!-- Replace # with your actual social profile URLs -->
+              <a href="#" class="social-btn" aria-label="Instagram" target="_blank">
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a href="#" class="social-btn" aria-label="Facebook" target="_blank">
+                <i class="fa-brands fa-facebook-f"></i>
+              </a>
+              <a href="mailto:Olavocleaning15@icloud.com" class="social-btn" aria-label="Email">
+                <i class="fa-solid fa-envelope"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="contact-form-wrap reveal reveal-delay-2">
+          <div class="form-title">Get a Free Quote</div>
+          <p class="form-subtitle">Fill out the form below and we'll respond within 24 hours.</p>
+
+          <form id="contactForm" onsubmit="handleSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fname">First Name</label>
+                <input type="text" id="fname" name="fname" placeholder="John" required />
+              </div>
+              <div class="form-group">
+                <label for="lname">Last Name</label>
+                <input type="text" id="lname" name="lname" placeholder="Doe" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="john@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="(000) 000-0000" />
+            </div>
+            <div class="form-group">
+              <label for="service">Service Interested In</label>
+              <select id="service" name="service">
+                <option value="">— Select a service —</option>
+                <option>House Keeping</option>
+                <option>Pressure Washing</option>
+                <option>Car Seat Wash</option>
+                <option>Upholstery Cleaning</option>
+                <option>Mattresses</option>
+                <option>Carpet Cleaning</option>
+                <option>Window Cleaning</option>
+                <option>Chairs</option>
+                <option>Floor Cleaning</option>
+                <option>Sofas</option>
+                <option>Other / Multiple</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Tell us a bit about your space and what you need..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary form-submit">
+              <i class="fa-solid fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+
+          <!-- Success state (hidden by default) -->
+          <div class="form-success" id="formSuccess">
+            <i class="fa-solid fa-circle-check"></i>
+            <h3 style="font-family:var(--font-display);font-size:1.8rem;letter-spacing:.05em;margin-bottom:.5rem;">Message Sent!</h3>
+            <p>Thank you! We'll be in touch within 24 hours with your free quote.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       FOOTER
+  ============================================= -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="nav-logo" style="margin-bottom:.5rem;">
+            <div class="logo-img">O</div>
+            <div class="logo-text">
+              <strong>Olavo's</strong>
+              <span>Cleaning Services</span>
+            </div>
+          </a>
+          <p>Premium cleaning services for residential and commercial spaces. Reliable, professional, and always spotless.</p>
+          <div class="social-row">
+            <a href="#" class="social-btn" aria-label="Instagram" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-btn" aria-label="Facebook" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">House Keeping</a></li>
+            <li><a href="#services">Pressure Washing</a></li>
+            <li><a href="#services">Carpet Cleaning</a></li>
+            <li><a href="#services">Window Cleaning</a></li>
+            <li><a href="#services">Upholstery</a></li>
+            <li><a href="#services">Floor Cleaning</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li>
+              <a href="tel:4246261727">
+                <i class="fa-solid fa-phone"></i> (424) 626-1727
+              </a>
+            </li>
+            <li>
+              <a href="mailto:Olavocleaning15@icloud.com">
+                <i class="fa-solid fa-envelope"></i> Olavocleaning15@icloud.com
+              </a>
+            </li>
+            <li>
+              <span style="color:var(--gray);font-size:.88rem;">
+                <i class="fa-solid fa-clock" style="color:var(--orange);width:18px;"></i> Mon–Sun: 7AM – 8PM
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 <span>Olavo's Cleaning Services</span>. All rights reserved.</p>
+        <p>Made with <span>♥</span> for clean spaces.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =============================================
+       FLOATING CTA BUTTONS
+  ============================================= -->
+  <div class="float-cta">
+    <a href="tel:4246261727" class="float-btn float-call">
+      <i class="fa-solid fa-phone"></i> Call Now
+    </a>
+  </div>
+
+  <!-- =============================================
+       JAVASCRIPT
+  ============================================= -->
+  <script>
+    /* ---- Navbar scroll effect ---- */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    /* ---- Hamburger / Mobile menu ---- */
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('open');
+      document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+    });
+    function closeMobile() {
+      hamburger.classList.remove('active');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    /* ---- Scroll reveal ---- */
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    /* ---- Form submit handler ---- */
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form   = document.getElementById('contactForm');
+      const success = document.getElementById('formSuccess');
+
+      // Simulate sending (swap with your real form handler / EmailJS / Formspree)
+      form.style.opacity = '0';
+      form.style.transform = 'scale(0.97)';
+      form.style.transition = 'opacity .4s, transform .4s';
+
+      setTimeout(() => {
+        form.style.display = 'none';
+        success.style.display = 'block';
+        success.style.animation = 'fadeUp .5s ease both';
+      }, 400);
+    }
+
+    /* ---- Active nav link on scroll ---- */
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks  = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+      });
+      navLinks.forEach(link => {
+        link.style.color = link.getAttribute('href') === '#' + current
+          ? 'var(--orange)' : '';
+      });
+    });
+  </script>
+</body>
+</html>
